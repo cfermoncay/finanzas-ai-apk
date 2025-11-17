@@ -1,0 +1,21 @@
+// CAMBIA el plugin 'org.jetbrains.kotlin.jvm'
+plugins {
+    id 'com.android.library' // 👈 Debe ser Android Library
+    id 'org.jetbrains.kotlin.android' 
+}
+
+android {
+    // 🛑 IMPORTANTE: Define un namespace único para este módulo
+    namespace 'tu.paquete.base.ml' // Reemplaza esto con el paquete base de tu módulo :ml
+
+    compileSdk 35 // Usa el mismo nivel de API que tu módulo principal
+    
+    defaultConfig {
+        minSdk 24 // Define tu nivel mínimo de API
+    }
+}
+
+dependencies {
+    // La dependencia de Kotlin se incluye automáticamente con el plugin 'kotlin.android'
+    // implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.10" <-- Ya no es necesaria
+}

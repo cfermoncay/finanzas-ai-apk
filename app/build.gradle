@@ -1,0 +1,65 @@
+plugins {
+    // Aplicamos los plugins necesarios
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    // 1. OBLIGATORIO: Define el paquete principal de la aplicación.
+    // Debe coincidir con el paquete de tu MainActivity.kt
+    namespace 'com.copilot.finanzas' 
+    
+    // Configuración estándar de SDK
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.copilot.finanzas"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Configuración para usar Java 17, acorde a la configuración global
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    
+    // Configuración para Kotlin
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    // OBLIGATORIO: Habilita Jetpack Compose (necesario para MainActivity.kt)
+    buildFeatures {
+        compose true
+    }
+    composeOptions {
+        kotlinCompilerExtensionVersion '1.5.1' // Usamos una versión compatible con Kotlin 1.9.24
+    }
+}
+
+dependencies {
+    // CORE DE ANDROID Y KOTLIN
+    implementation 'androidx.core:core-ktx:1.13.1'
+    
+    // 🛑 1. NECESARIO PARA COMPATIBILIDAD CON TEMAS XML (MaterialComponents base)
+    implementation 'com.google.android.material:material:1.12.0' 
+    
+    // 2. DEPENDENCIAS DE JETPACK COMPOSE (necesarias para MainActivity.kt)
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.3'
+    implementation 'androidx.activity:activity-compose:1.9.0'
+    
+    // UI - Compose Material 3
+    implementation platform('androidx.compose:compose-bom:2024.06.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.ui:ui-graphics'
+    implementation 'androidx.compose.ui:ui-tooling-preview'
+    implementation 'androidx.compose.material3:material3'
+    
+    // Testing
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}

@@ -1,0 +1,26 @@
+// CAMBIA id 'org.jetbrains.kotlin.jvm' por los plugins de Android Library y Kotlin
+plugins {
+    id 'com.android.library' 
+    id 'org.jetbrains.kotlin.android' 
+}
+
+android {
+    // 🛑 IMPORTANTE: Necesitas un namespace para Gradle 8.x
+    namespace 'tu.paquete.data' // Reemplaza esto con el paquete base de tu módulo :data
+
+    compileSdk 35 // Usa el mismo nivel de API que tu módulo :app
+
+    defaultConfig {
+        minSdk 24 // Define tu nivel mínimo de API
+    }
+}
+
+dependencies {
+    // La dependencia de Kotlin se usa automáticamente con el plugin 'kotlin.android'
+    // implementation "org.jetbrains.kotlin:kotlin-stdlib:1.9.10"  <-- Ya no es necesaria
+
+    // Dependencias de red y base de datos:
+    implementation "com.squareup.retrofit2:retrofit:2.11.0"
+    implementation "com.squareup.retrofit2:converter-gson:2.11.0"
+    implementation "androidx.room:room-common:2.6.1"
+}

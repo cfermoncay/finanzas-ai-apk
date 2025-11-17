@@ -1,0 +1,26 @@
+// En agent/build.gradle
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android' 
+}
+
+android {
+    namespace 'tu.paquete.base.agent' 
+    compileSdk 35
+    
+    // Configuración para el compilador de Java (fuente y destino)
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Configuración específica de Kotlin para la JVM
+    kotlinOptions {
+        jvmTarget = "17" // 👈 FORZAMOS A JAVA 17 AQUÍ
+    }
+    
+    defaultConfig {
+        minSdk 24
+    }
+}
+// ...

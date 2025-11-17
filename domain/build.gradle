@@ -1,0 +1,45 @@
+plugins {
+    // Es correcto para un módulo de librería.
+    id("com.android.library") 
+    // Es correcto para código Kotlin en Android.
+    id("org.jetbrains.kotlin.android") 
+}
+
+android {
+    // 🛑 IMPORTANTE: Define un namespace único para tu módulo
+    namespace = "tu.paquete.base.domain" 
+
+    // Debe coincidir con el módulo principal (o ser superior).
+    compileSdk = 35 
+    
+    defaultConfig {
+        // Define tu nivel mínimo de API.
+        minSdk = 24 
+        // No necesitamos applicationId en módulos 'library'.
+    }
+    
+    // Aquí es donde se configura la versión de Java/Kotlin para la compilación.
+    compileOptions {
+        // Define el nivel de Java que usará el compilador.
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Configura el Toolchain de Java para Kotlin
+    kotlinOptions {
+        // Esta propiedad maneja la compatibilidad de bytecode de Kotlin con Java.
+        jvmTarget = "17" 
+    }
+}
+
+dependencies {
+    // Dependencias comunes para un módulo de dominio (si aplica)
+    // implementation("androidx.core:core-ktx:1.13.1")
+    // testImplementation("junit:junit:4.13.2")
+}
+// Configuración para corregir el target JVM a una versión compatible
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        jvmTarget = "17" 
+    }
+}

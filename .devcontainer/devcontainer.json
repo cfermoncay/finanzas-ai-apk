@@ -1,0 +1,45 @@
+{
+    // Define la imagen base que proporciona un entorno Linux limpio
+    "image": "mcr.microsoft.com/devcontainers/base:debian",
+    
+    "customizations": {
+        "vscode": {
+            // Extensiones recomendadas para trabajar con Android y Kotlin en VS Code
+            "extensions": [
+                "vscjava.vscode-java-pack",      // Soporte para Java
+                "redhat.vscode-xml",            // Soporte para archivos XML de recursos
+                "bungcip.better-toml",          // Soporte para archivos TOML (Gradle)
+                "shengchen.vscode-checkstyle"   // Herramientas de análisis de código (opcional)
+            ]
+        }
+    },
+    
+    // Instala automáticamente las herramientas necesarias (Features)
+    "features": {
+        // 1. Instala el SDK de Android
+        "ghcr.io/devcontainers/features/android-sdk:1": {
+            "version": "latest",            // Última versión del SDK
+            "build-tools": "34.0.0",        // Herramientas de compilación
+            "platforms": "34"               // Plataforma de destino (Android 14)
+        },
+        // 2. Instala el Kit de Desarrollo de Java (JDK)
+        "ghcr.io/devcontainers/features/java:1": {
+            "version": "17"                 // JDK 17, comúnmente usado para Android
+        }
+    },
+    
+    // Configuración adicional
+    "settings": {
+        // Configura la variable de entorno ANDROID_HOME
+        "terminal.integrated.profiles.linux": {
+            "bash": {
+                "path": "/bin/bash",
+                "args": ["-l"]
+            }
+        }
+    },
+
+    // Comando post-creación: asegura que Gradle esté listo
+    // Se ejecuta al finalizar la construcción del Codespace.
+    "postCreateCommand": "./gradlew assembleDebug"
+}

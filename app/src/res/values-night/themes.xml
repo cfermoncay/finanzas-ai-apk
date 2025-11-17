@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema Base para Finanzas AI - Dark Mode -->
+    <style name="Theme.Finanzas" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Colores primarios de la marca (Más oscuros para Dark Mode) -->
+        <item name="colorPrimary">@color/purple_200</item>
+        <item name="colorPrimaryVariant">@color/black</item>
+        <item name="colorOnPrimary">@color/black</item>
+        <!-- Color secundario (acento) -->
+        <item name="colorSecondary">@color/teal_200</item>
+        <item name="colorSecondaryVariant">@color/teal_200</item>
+        <item name="colorOnSecondary">@color/black</item>
+        <!-- Color de estado de barra -->
+        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
+</resources>

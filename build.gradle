@@ -1,0 +1,29 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        // 🛑 CORRECCIÓN: Actualizado a una versión más reciente para soportar compileSdk 35
+        classpath "com.android.tools.build:gradle:8.4.1" 
+        
+        // Puedes usar una versión más reciente de Kotlin también, si deseas
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.24" 
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Configuración global para asegurar que todos los módulos usen el mismo target JVM
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        // Aseguramos que la configuración global sea compatible con el JDK 17
+        jvmTarget = "17" 
+    }
+}
